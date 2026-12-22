@@ -1,7 +1,7 @@
 # Radioactive Level Pack (Geode mod, GD 2.2091, Geode 6.1.0)
 
 ## Build it on GitHub (nothing to install)
-1. Make a new GitHub repository and upload everything in this folder, including `.github`.
+1. Push this repository, including `.github`, to GitHub.
 2. Open the **Actions** tab and wait for "Build Geode Mod" to finish.
 3. Download **Build Output** and unzip it to get the `.geode` file.
 
