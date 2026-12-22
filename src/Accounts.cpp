@@ -1,9 +1,9 @@
 // No account login, save or load while the mod is installed.
 #include <Geode/Geode.hpp>
-#include <Geode/c++stl/gdstdlib.hpp>
 #include <Geode/modify/OptionsLayer.hpp>
 #include <Geode/modify/AccountLayer.hpp>
 #include <Geode/modify/GJAccountManager.hpp>
+#include <string>
 
 using namespace geode::prelude;
 
@@ -27,8 +27,8 @@ class $modify(PackAccountLayer, AccountLayer) {
 };
 
 class $modify(PackGJAccountManager, GJAccountManager) {
-    void loginAccount(gd::string, gd::string) {}
-    void registerAccount(gd::string, gd::string, gd::string) {}
-    bool backupAccount(gd::string) { return false; }
-    bool syncAccount(gd::string) { return false; }
+    void loginAccount(std::string, std::string) {}
+    void registerAccount(std::string, std::string, std::string) {}
+    bool backupAccount(std::string) { return false; }
+    bool syncAccount(std::string) { return false; }
 };

@@ -1,6 +1,5 @@
 // Swaps the main levels for the two pack levels and hides everything else.
 #include <Geode/Geode.hpp>
-#include <Geode/c++stl/gdstdlib.hpp>
 #include <Geode/modify/GameLevelManager.hpp>
 #include <Geode/modify/LocalLevelManager.hpp>
 #include <Geode/modify/LevelSelectLayer.hpp>
@@ -8,6 +7,7 @@
 #include <Geode/modify/LevelPage.hpp>
 #include <Geode/modify/MenuLayer.hpp>
 #include "Levels.hpp"
+#include <string>
 
 using namespace geode::prelude;
 
@@ -35,7 +35,7 @@ class $modify(PackGameLevelManager, GameLevelManager) {
 };
 
 class $modify(PackLocalLevelManager, LocalLevelManager) {
-    gd::string getMainLevelString(int id) {
+    std::string getMainLevelString(int id) {
         if (isPackID(id)) return PACK[id - 1].data;
         return LocalLevelManager::getMainLevelString(id);
     }
