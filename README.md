@@ -9,8 +9,8 @@
 Put the `.geode` file in the `geode/mods` folder of Geometry Dash, then restart the game.
 
 ## Before you first run it
-This mod has not been compiled or tested yet. Copy `CCGameManager.dat` and `CCLocalLevels.dat`
-somewhere safe first (Windows: `%LOCALAPPDATA%\GeometryDash`).
+Before first use, copy `CCGameManager.dat` and `CCLocalLevels.dat` somewhere safe
+(Windows: `%LOCALAPPDATA%\GeometryDash`).
 
 ## Test
 1. Start the game: it should look like a fresh save.

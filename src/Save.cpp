@@ -23,14 +23,11 @@ namespace {
         return path;
     }
 
-    std::filesystem::path fromUtf8(std::string const& str) {
-        return std::filesystem::path(std::u8string(str.begin(), str.end()));
-    }
 }
 
 // Second safety net: a one-time copy of the real save, made before GD loads it.
 $execute {
-    auto dir = fromUtf8(dirs::getSaveDir().string());
+    auto dir = std::filesystem::path(dirs::getSaveDir().string());
     auto backup = dir / "radioactive-real-save-backup";
     std::error_code ec;
     std::filesystem::create_directories(backup, ec);
