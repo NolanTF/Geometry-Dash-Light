@@ -1,5 +1,6 @@
 // No account login, save or load while the mod is installed.
 #include <Geode/Geode.hpp>
+#include <Geode/c++stl/gdstdlib.hpp>
 #include <Geode/modify/OptionsLayer.hpp>
 #include <Geode/modify/AccountLayer.hpp>
 #include <Geode/modify/GJAccountManager.hpp>

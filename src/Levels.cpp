@@ -1,5 +1,6 @@
 // Swaps the main levels for the two pack levels and hides everything else.
 #include <Geode/Geode.hpp>
+#include <Geode/c++stl/gdstdlib.hpp>
 #include <Geode/modify/GameLevelManager.hpp>
 #include <Geode/modify/LocalLevelManager.hpp>
 #include <Geode/modify/LevelSelectLayer.hpp>
