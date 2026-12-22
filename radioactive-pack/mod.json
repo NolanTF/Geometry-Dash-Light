@@ -1,0 +1,14 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091",
+        "mac": "2.2091"
+    },
+    "id": "radioactive.level_pack",
+    "name": "Radioactive Level Pack",
+    "version": "v1.0.0",
+    "developer": "radioactive",
+    "description": "Replaces the main levels with two custom ones. Accounts are off and you use a separate save until you uninstall.",
+    "early-load": true
+}
