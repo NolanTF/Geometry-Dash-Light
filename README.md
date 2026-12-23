@@ -15,8 +15,9 @@ Before first use, copy `CCGameManager.dat` and `CCLocalLevels.dat` somewhere saf
 ## Test
 1. Start the game: it should look like a fresh save.
 2. Level select should show the two levels followed by "Coming Soon".
-3. Settings > Account should say the account is locked.
-4. Uninstall the mod, restart, and check that your stats and created levels are back.
+3. Completing the first two levels should unlock Cube icons 484 and 485 instead of the original main-level icons.
+4. Settings > Account should say the account is locked.
+5. Uninstall the mod, restart, and check that your stats and created levels are back.
 
 The mod also copies your real save to `radioactive-real-save-backup` in the game's save folder.
 Progress made with the mod stays in the `radioactive_*.dat` files.

@@ -5,26 +5,36 @@
 #include <Geode/modify/LevelSelectLayer.hpp>
 #include <Geode/modify/BoomScrollLayer.hpp>
 #include <Geode/modify/LevelPage.hpp>
+#include <Geode/modify/PlayLayer.hpp>
 #include <Geode/modify/MenuLayer.hpp>
 #include "Levels.hpp"
 #include <string>
 
 using namespace geode::prelude;
 
-static bool isPackID(int id) {
+static bool isPackSlotID(int id) {
     return id >= 1 && id <= static_cast<int>(PACK.size());
 }
 
+static PackLevel const* findPackLevel(int levelID) {
+    for (auto const& pack : PACK) {
+        if (pack.levelID == levelID) return &pack;
+    }
+    return nullptr;
+}
+
 static bool isComingSoonID(int id) {
-    return isPackID(id) && PACK[id - 1].comingSoon;
+    auto pack = findPackLevel(id);
+    return pack && pack->comingSoon;
 }
 
 class $modify(PackGameLevelManager, GameLevelManager) {
     GJGameLevel* getMainLevel(int id, bool dontGetLevelString) {
         auto level = GameLevelManager::getMainLevel(id, dontGetLevelString);
-        if (!level || !isPackID(id)) return level;
+        if (!level || !isPackSlotID(id)) return level;
 
         auto const& pack = PACK[id - 1];
+        level->m_levelID = pack.levelID;
         level->m_levelName = pack.name;
         level->m_difficulty = static_cast<GJDifficulty>(pack.difficulty);
         level->m_demon = 0;
@@ -40,7 +50,7 @@ class $modify(PackGameLevelManager, GameLevelManager) {
 
 class $modify(PackLocalLevelManager, LocalLevelManager) {
     std::string getMainLevelString(int id) {
-        if (isPackID(id)) return PACK[id - 1].data;
+        if (isPackSlotID(id)) return PACK[id - 1].data;
         return LocalLevelManager::getMainLevelString(id);
     }
 };
@@ -84,28 +94,42 @@ class $modify(SongPage, LevelPage) {
             )->show();
             return;
         }
-        if (!m_fields->m_skipSongCheck && level && isPackID(level->m_levelID.value())) {
-            int song = level->m_songID;
-            if (!music->isSongDownloaded(song)) {
-                if (music->getSongInfoObject(song)) music->downloadSong(song);
-                else music->getSongInfo(song, true);
+        if (!m_fields->m_skipSongCheck && level) {
+            auto pack = findPackLevel(level->m_levelID.value());
+            if (pack && !pack->comingSoon) {
+                int song = level->m_songID;
+                if (!music->isSongDownloaded(song)) {
+                    if (music->getSongInfoObject(song)) music->downloadSong(song);
+                    else music->getSongInfo(song, true);
 
-                Ref<LevelPage> self = this;
-                createQuickPopup(
-                    "Song", "Getting the song. Wait a few seconds, then press play again.",
-                    "Wait", "Play now",
-                    [self, sender = Ref<CCObject>(sender)](FLAlertLayer*, bool playNow) {
-                        if (!playNow) return;
-                        auto page = static_cast<SongPage*>(self.data());
-                        page->m_fields->m_skipSongCheck = true;
-                        page->onPlay(sender.data());
-                        page->m_fields->m_skipSongCheck = false;
-                    }
-                );
-                return;
+                    Ref<LevelPage> self = this;
+                    createQuickPopup(
+                        "Song", "Getting the song. Wait a few seconds, then press play again.",
+                        "Wait", "Play now",
+                        [self, sender = Ref<CCObject>(sender)](FLAlertLayer*, bool playNow) {
+                            if (!playNow) return;
+                            auto page = static_cast<SongPage*>(self.data());
+                            page->m_fields->m_skipSongCheck = true;
+                            page->onPlay(sender.data());
+                            page->m_fields->m_skipSongCheck = false;
+                        }
+                    );
+                    return;
+                }
             }
         }
         LevelPage::onPlay(sender);
+    }
+};
+
+class $modify(PackPlayLayer, PlayLayer) {
+    void levelComplete() {
+        auto pack = m_level ? findPackLevel(m_level->m_levelID.value()) : nullptr;
+        bool practiceMode = m_isPracticeMode;
+        PlayLayer::levelComplete();
+
+        if (!pack || pack->comingSoon || practiceMode) return;
+        GameManager::sharedState()->unlockIcon(pack->cubeIconReward, IconType::Cube);
     }
 };
 
