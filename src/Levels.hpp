@@ -10,6 +10,7 @@ struct PackLevel {
     int userCoins;
     int objects;
     char const* data;
+    bool comingSoon;
 };
 
 inline constexpr char const* LEVEL_1_DATA =
@@ -21,7 +22,8 @@ inline constexpr char const* LEVEL_1_DATA =
 inline constexpr char const* LEVEL_2_DATA =
     "H4sIAAAAAAAACqVRW27CQAy80Lbyc5MI9YMzcAB_9YsrIM5eeydIbUlaEEh4tB577HHOJ50bh1FIsHhoiHswAwSApMUbRw8mopiCg73CHBRz8IVjSJA8JsGvSyybElWDhodEJKp_S-ipk-T7dQ3bvQns0H9mfNcMPXOTvivz5HG3DLXzkbVRgQM6wNrlU-njSu98zTey04iyVuLFc8FJF3AjQnEQRxsRLBOKUCUoE1TI1LjKaYDj5TOSKzBABvS1HdIKTsEp9jWUGCaYo33lsL4qGgwAa4rpirFprYBXh2iX1QpDDJwj6Ug6bLq2irUDfimVBQduc5Mmec1cIVfz_N-S_j3Zckh9vkNZTHL-1VFJo0rafUfJKW_MUNuZMchph8xb3Ib1H3KmGzOs_zHDlj2TmqyPu0xgc6E-RIXknuM6Add3HFVfpZj3TEQFAAA=";
 
-inline const std::array<PackLevel, 2> PACK = {
-    PackLevel { "Radioactive", 2, 3, 106783, 3, 2302, LEVEL_1_DATA },
-    PackLevel { "Level test", 1, 2, 473413, 0, 13, LEVEL_2_DATA },
+inline const std::array<PackLevel, 3> PACK = {
+    PackLevel { "Radioactive", 2, 3, 106783, 3, 2302, LEVEL_1_DATA, false },
+    PackLevel { "Level test", 1, 2, 473413, 0, 13, LEVEL_2_DATA, false },
+    PackLevel { "Coming Soon", 0, 0, 0, 0, 0, "", true },
 };

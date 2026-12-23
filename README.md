@@ -14,7 +14,7 @@ Before first use, copy `CCGameManager.dat` and `CCLocalLevels.dat` somewhere saf
 
 ## Test
 1. Start the game: it should look like a fresh save.
-2. Level select should show only the two levels.
+2. Level select should show the two levels followed by "Coming Soon".
 3. Settings > Account should say the account is locked.
 4. Uninstall the mod, restart, and check that your stats and created levels are back.
 

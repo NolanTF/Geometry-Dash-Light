@@ -15,6 +15,10 @@ static bool isPackID(int id) {
     return id >= 1 && id <= static_cast<int>(PACK.size());
 }
 
+static bool isComingSoonID(int id) {
+    return isPackID(id) && PACK[id - 1].comingSoon;
+}
+
 class $modify(PackGameLevelManager, GameLevelManager) {
     GJGameLevel* getMainLevel(int id, bool dontGetLevelString) {
         auto level = GameLevelManager::getMainLevel(id, dontGetLevelString);
@@ -72,6 +76,14 @@ class $modify(SongPage, LevelPage) {
     void onPlay(CCObject* sender) {
         auto level = m_level;
         auto music = MusicDownloadManager::sharedState();
+        if (level && isComingSoonID(level->m_levelID.value())) {
+            FLAlertLayer::create(
+                "Coming Soon",
+                "The next level is coming soon.",
+                "OK"
+            )->show();
+            return;
+        }
         if (!m_fields->m_skipSongCheck && level && isPackID(level->m_levelID.value())) {
             int song = level->m_songID;
             if (!music->isSongDownloaded(song)) {
