@@ -91,7 +91,7 @@ class $modify(SongPage, LevelPage) {
             FLAlertLayer::create(
                 "Coming Soon",
                 "The next level is coming soon.",
-                "OK"
+                "OK lets wait 7 yrs like robtop!"
             )->show();
             return;
         }
