@@ -10,7 +10,7 @@ using namespace geode::prelude;
 static void showBlocked() {
     FLAlertLayer::create(
         "Account locked",
-        "Accounts are off while this mod is installed. Uninstall it and restart to get your save back.",
+        "Accounts are off while this mod is installed. disable it and restart to get your save back.",
         "OK"
     )->show();
 }
