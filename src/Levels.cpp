@@ -51,6 +51,7 @@ class $modify(PackGameLevelManager, GameLevelManager) {
 class $modify(PackLocalLevelManager, LocalLevelManager) {
     std::string getMainLevelString(int id) {
         if (isPackSlotID(id)) return PACK[id - 1].data;
+        if (auto pack = findPackLevel(id)) return pack->data;
         return LocalLevelManager::getMainLevelString(id);
     }
 };
