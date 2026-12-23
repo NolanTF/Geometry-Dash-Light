@@ -9,6 +9,6 @@
     "name": "Radioactive Level Pack",
     "version": "v1.0.0",
     "developer": "radioactive",
-    "description": "Replaces the main levels with two custom ones. Accounts are off and you use a separate save until you uninstall.",
+    "description": "Replaces the main levels with two custom ones and routes Geometry Dash online requests to the GD Light GDPS.",
     "early-load": true
 }

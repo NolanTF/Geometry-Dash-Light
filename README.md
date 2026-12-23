@@ -16,8 +16,12 @@ Before first use, copy `CCGameManager.dat` and `CCLocalLevels.dat` somewhere saf
 1. Start the game: it should look like a fresh save.
 2. Level select should show the two levels followed by "Coming Soon".
 3. Completing the first two levels should unlock Cube icons 484 and 485 instead of the original main-level icons.
-4. Settings > Account should say the account is locked.
+4. Settings > Account should use the GDPS at `https://glowhost.us/jlhihqyp/`.
 5. Uninstall the mod, restart, and check that your stats and created levels are back.
 
 The mod also copies your real save to `radioactive-real-save-backup` in the game's save folder.
 Progress made with the mod stays in the `radioactive_*.dat` files.
+
+Geometry Dash requests to the official Boomlings database are redirected to the configured GDPS. Account, level, profile, and leaderboard features require the GDPS core and its API to be reachable and configured.
+
+To give Copperlug Elder Moderator privileges, create or locate Copperlug's account on the GDPS, then assign the Elder Moderator role in Glowhost's **Staff Control** panel. Staff roles are enforced by the server, not this client mod.
