@@ -5,10 +5,10 @@
         "android": "2.2091",
         "mac": "2.2091"
     },
-    "id": "radioactive.level_pack",
-    "name": "Radioactive Level Pack",
+    "id": "copperlug.GDLight",
+    "name": "Geometry dash: Light",
     "version": "v1.0.0",
-    "developer": "radioactive",
-    "description": "Replaces the main levels with two custom ones. Accounts are off and you use a separate save until you uninstall.",
+    "developer": "copperlug",
+    "description": "A level pack made by Copperlug! :D hope you like it",
     "early-load": true
 }
